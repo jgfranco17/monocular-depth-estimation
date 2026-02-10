@@ -1,0 +1,19 @@
+[project]
+name = "monocular-depth-estimation"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.black]
+line-length = 100
+skip-string-normalization = true
+
+[dependency-groups]
+dev = [
+    "black>=26.1.0",
+    "flake8>=7.3.0",
+    "isort>=7.0.0",
+    "pytest>=9.0.2",
+]

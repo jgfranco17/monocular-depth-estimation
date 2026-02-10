@@ -1,0 +1,13 @@
+# Python-generated files
+__pycache__/
+.pytest-cache/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Local environment
+.vscode/
+*venv/
+.env*
