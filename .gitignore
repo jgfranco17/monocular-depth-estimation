@@ -11,3 +11,12 @@ wheels/
 .vscode/
 *venv/
 .env*
+
+# Project-specific directories
+data/
+checkpoints/
+runs/
+failures/
+*.pth
+*.onnx
+*.pt
