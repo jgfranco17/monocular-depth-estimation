@@ -19,3 +19,7 @@ python *args:
 # Run unit tests
 pytest *args:
     @uv run pytest {{ args }}
+
+# Lint the workspace
+lint:
+    @uv run black .

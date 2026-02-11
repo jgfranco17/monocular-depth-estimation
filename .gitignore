@@ -13,7 +13,7 @@ wheels/
 .env*
 
 # Project-specific directories
-data/
+*.mat
 checkpoints/
 runs/
 failures/
