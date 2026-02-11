@@ -110,8 +110,7 @@ def compute_all_metrics(
     Raises:
         ValueError: If validation fails in any metric computation
     """
-    metrics = {
+    return {
         'abs_rel': abs_rel(pred, target, eps=eps).item(),
         'rmse': rmse(pred, target).item(),
     }
-    return metrics

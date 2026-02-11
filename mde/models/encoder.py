@@ -65,10 +65,10 @@ class MobileNetV3Encoder(nn.Module):
 
         Returns:
             Dictionary with feature maps at different scales:
-                'feat1': 1/4 resolution, 16 channels
-                'feat2': 1/8 resolution, 24 channels
-                'feat3': 1/16 resolution, 48 channels
-                'feat4': 1/32 resolution, 576 channels
+                "feat1": 1/4 resolution, 16 channels
+                "feat2": 1/8 resolution, 24 channels
+                "feat3": 1/16 resolution, 48 channels
+                "feat4": 1/32 resolution, 576 channels
         """
         feat1 = self.stage1(x)  # 1/4 resolution
         feat2 = self.stage2(feat1)  # 1/8 resolution
@@ -76,8 +76,8 @@ class MobileNetV3Encoder(nn.Module):
         feat4 = self.stage4(feat3)  # 1/32 resolution
 
         return {
-            'feat1': feat1,
-            'feat2': feat2,
-            'feat3': feat3,
-            'feat4': feat4,
+            "feat1": feat1,
+            "feat2": feat2,
+            "feat3": feat3,
+            "feat4": feat4,
         }

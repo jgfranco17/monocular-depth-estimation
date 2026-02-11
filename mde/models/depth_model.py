@@ -69,18 +69,18 @@ class DepthEstimationModel(nn.Module):
 
         Returns:
             Dictionary with parameter counts:
-                'encoder': Encoder parameters
-                'decoder': Decoder parameters
-                'total': Total parameters
+                "encoder": Encoder parameters
+                "decoder": Decoder parameters
+                "total": Total parameters
         """
         encoder_params = sum(p.numel() for p in self.encoder.parameters())
         decoder_params = sum(p.numel() for p in self.decoder.parameters())
         total_params = encoder_params + decoder_params
 
         return {
-            'encoder': encoder_params,
-            'decoder': decoder_params,
-            'total': total_params,
+            "encoder": encoder_params,
+            "decoder": decoder_params,
+            "total": total_params,
         }
 
 

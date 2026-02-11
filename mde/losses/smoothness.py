@@ -97,10 +97,7 @@ class EdgeAwareSmoothness(nn.Module):
         smoothness_x = depth_grad_x.abs() * weight_x
         smoothness_y = depth_grad_y.abs() * weight_y
 
-        # Combine horizontal and vertical smoothness
-        loss = smoothness_x.mean() + smoothness_y.mean()
-
-        return loss
+        return smoothness_x.mean() + smoothness_y.mean()
 
 
 def edge_aware_smoothness(depth: torch.Tensor, image: torch.Tensor) -> torch.Tensor:

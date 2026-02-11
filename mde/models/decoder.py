@@ -69,7 +69,7 @@ class UpBlock(nn.Module):
         x = F.interpolate(
             x,
             size=skip.shape[2:],
-            mode='bilinear',
+            mode="bilinear",
             align_corners=False,
         )
 
@@ -141,18 +141,18 @@ class DepthDecoder(nn.Module):
 
         Args:
             features: Multi-scale features from encoder with keys:
-                'feat1', 'feat2', 'feat3', 'feat4'
+                "feat1", "feat2", "feat3", "feat4"
 
         Returns:
             Predicted depth map (B, 1, H/4, W/4) in [0, 1] range
         """
         # Start from bottleneck features
-        x = self.bottleneck(features['feat4'])
+        x = self.bottleneck(features["feat4"])
 
         # Progressive upsampling with skip connections
-        x = self.up1(x, features['feat3'])  # 1/32 -> 1/16
-        x = self.up2(x, features['feat2'])  # 1/16 -> 1/8
-        x = self.up3(x, features['feat1'])  # 1/8 -> 1/4 (final)
+        x = self.up1(x, features["feat3"])  # 1/32 -> 1/16
+        x = self.up2(x, features["feat2"])  # 1/16 -> 1/8
+        x = self.up3(x, features["feat1"])  # 1/8 -> 1/4 (final)
 
         # Predict depth
         depth = self.depth_head(x)
